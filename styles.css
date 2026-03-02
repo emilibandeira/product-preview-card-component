@@ -1,0 +1,56 @@
+@font-face {
+    font-family: Montserrat;
+    src: url(https://fonts.google.com/specimen/Montserrat);
+}
+
+.card-body {
+    margin-left: 15px;
+    margin-right: 15px;
+}
+
+.product-category {
+    color: rgb(148, 148, 148);
+    letter-spacing: 5px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.card-title {
+    font-family: 'Fraunces', serif !important;
+    font-weight: 800;
+}
+
+.text-body-secondary {
+    color: #3E8168 !important;
+    font-family: 'Fraunces', serif !important;
+    font-weight: 900;
+}
+
+.text-body-tertiary {
+    text-decoration: line-through;
+}
+
+.btn .btn-success {
+    background-color: #3E8168;
+    height: 10px;
+    width: auto;
+    border-radius: 15px;
+    cursor: pointer;
+    font-weight: 800;
+}
+
+/* ATTRIBUTIONS */
+.attribution {
+    font-size: 11px; text-align: center;
+}
+.attribution a { 
+    color: hsl(228, 45%, 44%);
+}
+
+#img-desktop {display:block;}
+#img-mobile {display:none}
+
+@media all and (max-width: 767px) {
+    #img-desktop {display: none;}
+    #img-mobile {display: block;}
+}

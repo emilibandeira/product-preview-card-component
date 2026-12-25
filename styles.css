@@ -1,56 +1,165 @@
-@font-face {
-    font-family: Montserrat;
-    src: url(https://fonts.google.com/specimen/Montserrat);
+:root {
+  color-scheme: light;
+  --color-cream: hsl(30, 38%, 92%);
+  --color-white: hsl(0, 0%, 100%);
+  --color-ink: hsl(212, 21%, 14%);
+  --color-muted: hsl(228, 12%, 48%);
+  --color-green: hsl(158, 36%, 37%);
+  --color-green-dark: hsl(158, 42%, 18%);
 }
 
-.card-body {
-    margin-left: 15px;
-    margin-right: 15px;
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: 'Montserrat', Arial, sans-serif;
+}
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem 1rem;
+}
+
+.product-card {
+  width: min(100%, 37.5rem);
+  overflow: hidden;
+  border-radius: 0.65rem;
+  background: var(--color-white);
+}
+
+.product-media,
+.product-image {
+  display: block;
+  width: 100%;
+}
+
+.product-image {
+  height: 15rem;
+  object-fit: cover;
+}
+
+.product-details {
+  padding: 1.5rem;
 }
 
 .product-category {
-    color: rgb(148, 148, 148);
-    letter-spacing: 5px;
-    font-size: 13px;
-    font-weight: 600;
+  margin: 0 0 0.75rem;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.32rem;
+  text-transform: uppercase;
 }
 
-.card-title {
-    font-family: 'Fraunces', serif !important;
-    font-weight: 800;
+.product-title {
+  margin: 0 0 1rem;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
-.text-body-secondary {
-    color: #3E8168 !important;
-    font-family: 'Fraunces', serif !important;
-    font-weight: 900;
+.product-description {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  line-height: 1.65;
 }
 
-.text-body-tertiary {
-    text-decoration: line-through;
+.product-prices {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.25rem 0;
 }
 
-.btn .btn-success {
-    background-color: #3E8168;
-    height: 10px;
-    width: auto;
-    border-radius: 15px;
-    cursor: pointer;
-    font-weight: 800;
+.current-price {
+  color: var(--color-green);
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
 }
 
-/* ATTRIBUTIONS */
+.previous-price {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+
+.add-to-cart {
+  display: flex;
+  width: 100%;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--color-green);
+  color: var(--color-white);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.add-to-cart:hover {
+  background: var(--color-green-dark);
+}
+
+.add-to-cart:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.add-to-cart svg {
+  width: 1rem;
+  height: 1rem;
+}
+
 .attribution {
-    font-size: 11px; text-align: center;
-}
-.attribution a { 
-    color: hsl(228, 45%, 44%);
+  color: var(--color-ink);
+  font-size: 0.6875rem;
+  text-align: center;
 }
 
-#img-desktop {display:block;}
-#img-mobile {display:none}
+.attribution a {
+  color: var(--color-green-dark);
+}
 
-@media all and (max-width: 767px) {
-    #img-desktop {display: none;}
-    #img-mobile {display: block;}
+@media (min-width: 600px) {
+  .product-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .product-image {
+    height: 100%;
+    min-height: 28rem;
+  }
+
+  .product-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  .product-title {
+    margin-bottom: 1.5rem;
+    font-size: 2.25rem;
+  }
+
+  .product-prices {
+    margin: 1.75rem 0;
+  }
 }
